@@ -7,7 +7,7 @@
       environment.systemPackages = with pkgs; [
         wget
         nixd
-        texliveFull
+        #texliveFull
         git
         git-lfs
         filezilla

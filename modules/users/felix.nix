@@ -75,11 +75,11 @@ in
       shell
       git
       kitty
-      sioyek
+      #sioyek
       vscode
       plasma
       tmux
-      nvim
+      #nvim
       winboat
     ];
 

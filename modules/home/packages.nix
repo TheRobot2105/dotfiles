@@ -28,7 +28,7 @@
           #zoom-us
           #cryptomator
           #jabref
-          openscad-unstable
+          #openscad-unstable # 2026-12-06: Tests segfaulten mit Mesa/llvmpipe, auf Fix in nixpkgs warten
           just
           just-lsp
           #teamspeak6-client

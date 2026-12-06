@@ -25,6 +25,7 @@
       virtualisation
       gaming
       tailscale
+      howdy
       flatpak
       home-manager
       helium

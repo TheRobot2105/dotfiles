@@ -31,6 +31,5 @@
 
       # Beim Login-Screen weiter Passwort verwenden: KWallet braucht das Passwort
       # zum Entsperren. Lockscreen (kde), sudo, polkit usw. nutzen Howdy.
-      security.pam.services.plasmalogin.howdy.enable = lib.mkForce false;
     };
 }

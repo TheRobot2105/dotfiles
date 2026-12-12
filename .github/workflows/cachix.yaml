@@ -43,7 +43,7 @@ jobs:
           persist-credentials: false
 
       # this is what uploads our builds to the cache (also makes our CI use the cache from previous runs)!
-      - uses: cachix/cachix-action@v17
+      - uses: cachix/cachix-action@v18
         with:
           name: therobot2105 # replace with the name of your cachix cache
           authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'

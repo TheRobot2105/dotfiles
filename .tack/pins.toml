@@ -78,9 +78,6 @@ url = "github:nixos/nixpkgs/nixos-26.11"
 [inputs.nur]
 url = "github:nix-community/NUR"
 
-[inputs.omnibin]
-url = "github:fzakaria/omnibin"
-
 [inputs.plasma-manager]
 url = "github:nix-community/plasma-manager"
 

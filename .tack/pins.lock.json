@@ -16,7 +16,6 @@
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "nixpkgs-stable": "github:nixos/nixpkgs/nixos-26.11",
     "nur": "github:nix-community/NUR",
-    "omnibin": "github:fzakaria/omnibin",
     "plasma-manager": "github:nix-community/plasma-manager",
     "sops-nix": "github:Mic92/sops-nix",
     "stylix": "github:nix-community/stylix",
@@ -166,15 +165,6 @@
     "rev": "8043e3b670447f1e6c9d071a86b52ce154ac436a",
     "narHash": "sha256-GKUUqDmjvkD+Pa748+SJelFr3u3pEIX5q5dtiheQXYg=",
     "lastModified": 1797191773,
-    "public": true
-  },
-  "omnibin": {
-    "type": "github",
-    "owner": "fzakaria",
-    "repo": "omnibin",
-    "rev": "beac11e36fac620a7616af0fb74ba46e13ca595d",
-    "narHash": "sha256-UJ1mXjddv9fICFK9N1FRyc3ZpEN5lI3/m6p0yoO6tUk=",
-    "lastModified": 1797127977,
     "public": true
   },
   "plasma-manager": {

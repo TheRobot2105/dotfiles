@@ -6,7 +6,6 @@
     {
       imports = [
         inputs.nur.modules.nixos.default
-        inputs.omnibin.nixosModules.default
       ];
 
       programs.firefox.enable = true;
@@ -28,6 +27,5 @@
       };
 
       services.node-red.enable = false;
-      services.omnibin.enable = false;
     };
 }

@@ -42,7 +42,7 @@
           devenv
           parsec-bin
           claude-code
-          jetbrains.idea
+          intellij-idea
           xdg-utils
         ]
         ++ (with pkgs.stablepkgs; [

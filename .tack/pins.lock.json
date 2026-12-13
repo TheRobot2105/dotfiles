@@ -60,9 +60,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "0b24159c6be524bdfa9f757e679c3d3f35cae85e",
-    "narHash": "sha256-BAeblF1vhRSieACIPO/f7nRQf3Sg+SjUnzUfTohkbkg=",
-    "lastModified": 1797038586,
+    "rev": "e07373d2912055ee814b53067971ab098ac153d6",
+    "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
+    "lastModified": 1797138132,
     "public": true
   },
   "import-tree": {
@@ -101,35 +101,36 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-index-database",
-    "rev": "8b44a868d76dad6f757029e918541b3803a3539d",
-    "narHash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk=",
-    "lastModified": 1796554698
+    "rev": "994c41041a6b4f1e58d01fe07f69a881553678e7",
+    "narHash": "sha256-hhm/mu8BU4J3NYffSz8I7B/NChaKE8M5kbU0f/xFMGY=",
+    "lastModified": 1797180189,
+    "public": true
   },
   "nix-packages": {
     "type": "github",
     "owner": "DanielTallon",
     "repo": "nix-packages",
-    "rev": "acfae18aec7ec151e5a0fddabc4a7a115d83f295",
-    "narHash": "sha256-enknCfFVApkN2qn+GlFkk9E0IeUHEQB8QcO5a+ezl2E=",
-    "lastModified": 1797043407,
+    "rev": "a23d20e979797a288b97acc4d13d03d1778ab36f",
+    "narHash": "sha256-DgQZBfJsksu12PsbeZVpd3OKy4//ySIxVqjHwoy9wjA=",
+    "lastModified": 1797129237,
     "public": true
   },
   "nix-vscode-extensions": {
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-vscode-extensions",
-    "rev": "7ad8230bdaaf3d3b832006b679c01c127a4754df",
-    "narHash": "sha256-610q1xEx3qhA7zS9fHoA6fFZYQXsH7Z+xQqKq8WFIiw=",
-    "lastModified": 1797085304,
+    "rev": "f3bbb9a85e4e179dd293f8be57fa9aef230151cf",
+    "narHash": "sha256-8lC7A23r1oMKDmWSPeJM7HB/zIAYG+CRub7gHt1gcNw=",
+    "lastModified": 1797165976,
     "public": true
   },
   "nix4vscode": {
     "type": "github",
     "owner": "nix-community",
     "repo": "nix4vscode",
-    "rev": "8a22736628d49b778891348ef07fa5ae358ee050",
-    "narHash": "sha256-+/51drLT/1GLM3uQ4kJ4RRPvAbQqobXsJDlHuEI6F90=",
-    "lastModified": 1797086506,
+    "rev": "f7365250c1bf3bc83847bc5da7f8a8651e05fa53",
+    "narHash": "sha256-mKgNeNz6aIxELIeapuij/H1Kaqm2L+XBU4T37Y6129Q=",
+    "lastModified": 1797166713,
     "public": true
   },
   "nixos-facter-modules": {
@@ -153,36 +154,37 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "66c57d8321982360dbdfea29dc7815778ae28b97",
-    "narHash": "sha256-iymC29jMV29VhmTBraYRszDg0RDEN/sXHIOt4IYfLHE=",
-    "lastModified": 1797017673,
+    "rev": "ff8c1669a92f2e940794464130164ea73ed8c9a6",
+    "narHash": "sha256-8pBgmprtVWV3hA7J31K7NwHl9W8G9B27mjrBEAHa/yM=",
+    "lastModified": 1797089183,
     "public": true
   },
   "nur": {
     "type": "github",
     "owner": "nix-community",
     "repo": "NUR",
-    "rev": "d5c297b75174e6ade2be361737ed37579f33d443",
-    "narHash": "sha256-LG+A4XWvt3mIrUZPwIXDFLd3EHWwe9y/kkCFz2+hn4c=",
-    "lastModified": 1797104588,
+    "rev": "8043e3b670447f1e6c9d071a86b52ce154ac436a",
+    "narHash": "sha256-GKUUqDmjvkD+Pa748+SJelFr3u3pEIX5q5dtiheQXYg=",
+    "lastModified": 1797191773,
     "public": true
   },
   "omnibin": {
     "type": "github",
     "owner": "fzakaria",
     "repo": "omnibin",
-    "rev": "5281b8aa114a164fa877ee8f6e145acc72de833c",
-    "narHash": "sha256-va95HXBzOy/krXdAr47+kKClt9dWUbck9gss5tQ3auc=",
-    "lastModified": 1796865055,
+    "rev": "beac11e36fac620a7616af0fb74ba46e13ca595d",
+    "narHash": "sha256-UJ1mXjddv9fICFK9N1FRyc3ZpEN5lI3/m6p0yoO6tUk=",
+    "lastModified": 1797127977,
     "public": true
   },
   "plasma-manager": {
     "type": "github",
     "owner": "nix-community",
     "repo": "plasma-manager",
-    "rev": "a19a2a029fa180911bd89c554dca1616e10f4c1d",
-    "narHash": "sha256-jZhZkzAwc7f3exzcTDJWP2WCAchCv0iNC3UF/QsahdQ=",
-    "lastModified": 1785762349
+    "rev": "d6a5bbf2124e734318b295fc6ed482611bf210dc",
+    "narHash": "sha256-Z0iM55+w5aV4in4HWxaW59f2GmDpcpD6imwwUJmgbzg=",
+    "lastModified": 1797184887,
+    "public": true
   },
   "sops-nix": {
     "type": "github",

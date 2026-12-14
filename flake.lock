@@ -8,12 +8,12 @@
     "wallpaper": {
       "flake": false,
       "locked": {
-        "lastModified": 1783102027,
+        "lastModified": 1797281491,
         "lfs": true,
-        "narHash": "sha256-AzUBEVuZ5KYEsqRf4r/+TMBFDqUtc8J1oC0zKcX2BMI=",
+        "narHash": "sha256-BwqZwsdOx77PAV2Wu5XucLt+b79gTjWh9r4+UgnMwWo=",
         "ref": "refs/heads/main",
-        "rev": "678b6a0587b4631b3754382bd600a7cc97e91794",
-        "revCount": 7,
+        "rev": "8fb6cb5dbdd314573d4e18ac59525e11a2a14b9c",
+        "revCount": 8,
         "type": "git",
         "url": "ssh://git@github.com/therobot2105/wallpaper"
       },

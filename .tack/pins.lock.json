@@ -162,9 +162,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "NUR",
-    "rev": "366dadc3059d70db5310bddd48415bd3f318d1e4",
-    "narHash": "sha256-PbmQiAbEyK+RmM1g6Y9Buy9oVCNnlUfczhoXT/tekic=",
-    "lastModified": 1797275445,
+    "rev": "df076066425721b6bf88baba957f32b465121390",
+    "narHash": "sha256-mGJi+Xxa1EiKgkZzJowj2g2cVPkpLbaEgPZAZ1qdvkk=",
+    "lastModified": 1797280809,
     "public": true
   },
   "plasma-manager": {

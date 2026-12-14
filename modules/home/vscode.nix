@@ -97,7 +97,7 @@
             "workbench.iconTheme" = "material-icon-theme";
             "workbench.startupEditor" = "none";
             "latex-workshop.latex.autoBuild.run" = "never";
-            "terminal.integrated.defaultProfile.linux" = "fish";
+            "terminal.integrated.defaultProfile.linux" = "zsh";
             "editor.fontLigatures" = true;
 
             "tinymist.exportPdf" = "onSave";

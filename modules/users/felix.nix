@@ -2,14 +2,18 @@
 { config, ... }:
 let
   hm = config.flake.modules.homeManager;
+  nixosModules = config.flake.modules.nixos;
 in
 {
   flake.modules.nixos.felix =
-    { config, ... }:
+    { config, pkgs, ... }:
     {
+      imports = [ nixosModules.zsh ];
+
       users.mutableUsers = false;
       users.users.felix = {
         isNormalUser = true;
+        shell = pkgs.zsh;
         description = "Felix Kimmel";
         hashedPasswordFile = config.sops.secrets.password.path;
         extraGroups = [
@@ -73,6 +77,7 @@ in
     imports = with hm; [
       packages
       shell
+      zsh
       git
       kitty
       #sioyek

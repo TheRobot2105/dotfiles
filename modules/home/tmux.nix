@@ -18,7 +18,7 @@
             '';
           }
         ];
-        shell = "${pkgs.fish}/bin/fish";
+        shell = "${pkgs.zsh}/bin/zsh";
       };
     };
 }

@@ -13,6 +13,7 @@
       laptop
       locale
       plasma
+      hyprland
       audio
       printing
       fonts

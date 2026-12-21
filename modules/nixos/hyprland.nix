@@ -19,7 +19,7 @@ in
   };
 
   flake.modules.homeManager.hyprland =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     {
       wayland.windowManager.hyprland = {
         enable = true;
@@ -66,7 +66,8 @@ in
           ------------------
           ---- MONITORE ----
           ------------------
-          hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+          -- Skalierung 1 wie in Plasma ("auto" wählt auf dem Laptop-Display zu groß)
+          hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
           -------------------
           ---- PROGRAMME ----
@@ -265,9 +266,25 @@ in
         };
       };
 
-      # Für die Tray-Icons von NetworkManager und Bluetooth.
+      # Wayland-Dienste (waybar, hypridle, hyprpaper, …) nur in der
+      # Hyprland-Session starten, nicht in Plasma (Default wäre
+      # graphical-session.target, das auch Plasma erreicht).
+      wayland.systemd.target = "hyprland-session.target";
+
+      # Tray-Icon für NetworkManager in waybar. Das Modul hängt fest an
+      # graphical-session.target; ohne Override doppeltes Icon in Plasma.
+      # waybar hängt zusätzlich an tray.target; das könnte auch in Plasma
+      # gestartet werden, daher nur an die Hyprland-Session binden.
+      systemd.user.services.waybar = {
+        Unit.PartOf = lib.mkForce [ "hyprland-session.target" ];
+        Install.WantedBy = lib.mkForce [ "hyprland-session.target" ];
+      };
+
       services.network-manager-applet.enable = true;
-      services.blueman-applet.enable = false;
+      systemd.user.services.network-manager-applet = {
+        Unit.PartOf = lib.mkForce [ "hyprland-session.target" ];
+        Install.WantedBy = lib.mkForce [ "hyprland-session.target" ];
+      };
 
       home.packages = with pkgs; [
         grim

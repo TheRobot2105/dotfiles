@@ -20,6 +20,26 @@ in
 
   flake.modules.homeManager.hyprland =
     { lib, pkgs, ... }:
+    let
+      # Power-Menü über fuzzel im dmenu-Modus.
+      powermenu = pkgs.writeShellScript "powermenu" ''
+        choice=$(printf '%s\n' \
+          "󰌾  Sperren" \
+          "󰍃  Abmelden" \
+          "󰒲  Standby" \
+          "󰜉  Neustart" \
+          "󰐥  Herunterfahren" \
+          | fuzzel --dmenu --prompt "Power: " --lines 5)
+
+        case "$choice" in
+          *Sperren) loginctl lock-session ;;
+          *Abmelden) hyprctl dispatch 'hl.dsp.exit()' ;;
+          *Standby) systemctl suspend ;;
+          *Neustart) systemctl reboot ;;
+          *Herunterfahren) systemctl poweroff ;;
+        esac
+      '';
+    in
     {
       wayland.windowManager.hyprland = {
         enable = true;
@@ -33,13 +53,13 @@ in
         settings.config = {
           general = {
             gaps_in = 5;
-            gaps_out = 10;
-            border_size = 2;
+            gaps_out = 5;
+            border_size = 1;
             resize_on_border = true;
             layout = "dwindle";
           };
           decoration = {
-            rounding = 8;
+            rounding = 5;
             blur = {
               enabled = true;
               size = 3;
@@ -96,6 +116,7 @@ in
           hl.bind(mainMod .. " + J",         hl.dsp.layout("togglesplit"))
           hl.bind(mainMod .. " + L",         hl.dsp.exec_cmd("loginctl lock-session"))
           hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd("hyprctl dispatch 'hl.dsp.exit()'"))
+          hl.bind(mainMod .. " + Escape",    hl.dsp.exec_cmd("${powermenu}"))
 
           -- Fokus mit Pfeiltasten
           hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

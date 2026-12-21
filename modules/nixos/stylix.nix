@@ -42,6 +42,9 @@
         # gtksourceview-Overlay würde Inkscape & Co. aus dem Cache werfen.
         targets.gtksourceview.enable = false;
 
+        # Leicht transparenter Terminal-Hintergrund (kitty background_opacity).
+        opacity.terminal = 0.85;
+
         # Kein stylix.image: Desktop und Sperrbildschirm behalten die
         # Wallpaper-Slideshow aus modules/home/plasma.nix.
 

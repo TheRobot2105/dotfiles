@@ -12,8 +12,9 @@
       networking
       laptop
       locale
-      plasma
+      # plasma # deaktiviert: Laptop nutzt nur noch Hyprland (Modul bleibt erhalten)
       hyprland
+      regreet
       audio
       printing
       fonts

@@ -5,6 +5,9 @@
 
       programs.vscode = {
         enable = true;
+        # KWallet explizit, sonst nutzt VS Code außerhalb von Plasma (Hyprland)
+        # einen anderen Speicher und verlangt neue Logins (z. B. GitHub).
+        package = pkgs.vscode.override { commandLineArgs = "--password-store=kwallet6"; };
         mutableExtensionsDir = false;
         profiles.default = {
           enableUpdateCheck = false;

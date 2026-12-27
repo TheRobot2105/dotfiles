@@ -1,4 +1,6 @@
-# Hyprland als zusätzliche Session neben Plasma (Lua-Config, Hyprland aus nixpkgs).
+# Hyprland als Desktop (Lua-Config, Hyprland aus nixpkgs). Auf dem Laptop ist
+# Plasma deaktiviert; dieses Modul bringt deshalb auch mit, was sonst Plasma
+# liefert (Portal-Dateidialog, KWallet, Dolphin, KDE Connect, Bluetooth).
 # Der NixOS-Teil hängt den home-manager-Teil automatisch für alle Benutzer ein.
 # Farben und Fonts kommen über Stylix (Targets hyprland, waybar, fuzzel, mako, hyprlock).
 { config, inputs, ... }:
@@ -6,7 +8,7 @@ let
   hm = config.flake.modules.homeManager;
 in
 {
-  flake.modules.nixos.hyprland = { ... }: {
+  flake.modules.nixos.hyprland = { pkgs, ... }: {
     home-manager.sharedModules = [ hm.hyprland ];
 
     # Session-Eintrag im Login-Manager + xdg-desktop-portal-hyprland.
@@ -16,6 +18,35 @@ in
 
     # Electron/Chromium-Apps nativ unter Wayland.
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+    # --- Ersatz für Dinge, die sonst Plasma mitbringt ---
+
+    # Dateiauswahl-Dialog über das Portal (das Hyprland-Portal hat keinen).
+    xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+
+    # KWallet wie unter Plasma weiterverwenden: PAM entsperrt die Wallet
+    # "kdewallet" beim Login mit dem Passwort (greetd nutzt die Regeln von
+    # "login", siehe regreet.nix), pam_kwallet_init startet beim Hyprland-
+    # Start (siehe extraConfig). Helium/VS Code erkennen KWallet ohne KDE-
+    # Session nicht selbst, daher --password-store=kwallet6 dort.
+    security.pam.services.login.kwallet.enable = true;
+
+    # KDE Connect (öffnet die Ports in der Firewall).
+    programs.kdeconnect.enable = true;
+
+    # Bluetooth-Verwaltung (blueman-manager + Tray-Icon).
+    services.blueman.enable = true;
+
+    environment.systemPackages = with pkgs; [
+      kdePackages.dolphin
+      kdePackages.kio-extras # Netzwerk-/Archiv-Protokolle in Dolphin
+      kdePackages.kdegraphics-thumbnailers
+      kdePackages.qtsvg # Icons in Dolphin
+      kdePackages.partitionmanager
+      kdePackages.kwallet # kwalletd6/ksecretd + D-Bus-Aktivierung
+      kdePackages.kwalletmanager
+      syncthingtray
+    ];
   };
 
   flake.modules.homeManager.hyprland =
@@ -102,6 +133,14 @@ in
           ---- GESTEN ----
           ---------------
           hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+
+          -----------------
+          ---- KWALLET ----
+          -----------------
+          -- Übergibt das Login-Passwort aus PAM an kwalletd (entsperrt die Wallet).
+          hl.on("hyprland.start", function()
+              hl.exec_cmd("${pkgs.kdePackages.kwallet-pam}/libexec/pam_kwallet_init")
+          end)
 
           ------------------
           ---- KEYBINDS ----
@@ -306,6 +345,18 @@ in
         Unit.PartOf = lib.mkForce [ "hyprland-session.target" ];
         Install.WantedBy = lib.mkForce [ "hyprland-session.target" ];
       };
+
+      # Polkit-Agent (Passwortabfrage für GUI-Programme), sonst von Plasma.
+      services.hyprpolkitagent.enable = true;
+
+      # KDE Connect im Hintergrund + Tray-Icon.
+      services.kdeconnect = {
+        enable = true;
+        indicator = true;
+      };
+
+      # Bluetooth-Tray-Icon.
+      services.blueman-applet.enable = true;
 
       home.packages = with pkgs; [
         grim

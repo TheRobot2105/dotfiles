@@ -44,6 +44,8 @@
 
         # Leicht transparenter Terminal-Hintergrund (kitty background_opacity).
         opacity.terminal = 0.85;
+        # Gleiche Transparenz für Statusleisten (wirkt hier nur auf waybar).
+        opacity.desktop = 0.85;
 
         # Kein stylix.image: Desktop und Sperrbildschirm behalten die
         # Wallpaper-Slideshow aus modules/home/plasma.nix.

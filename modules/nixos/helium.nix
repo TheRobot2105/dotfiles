@@ -10,10 +10,11 @@
       # package = pkgs.helium;
 
       # 🚩 Flags - Command-line arguments always passed to Helium
-      #flags = [
-      #  "--disable-gpu"
-      #  "--ozone-platform-hint=auto"
-      #];
+      # KWallet explizit, sonst wählt Helium außerhalb von Plasma (Hyprland)
+      # einen anderen Speicher und kann Cookies/Logins nicht entschlüsseln.
+      flags = [
+        "--password-store=kwallet6"
+      ];
 
       # 🎯 Policies - Written to /etc/chromium/policies/managed/helium-nixos.json
       # Also written to /etc/helium/policies/managed/ for future compatibility

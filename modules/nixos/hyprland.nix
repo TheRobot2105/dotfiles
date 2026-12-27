@@ -34,7 +34,7 @@ in
     # KDE Connect (öffnet die Ports in der Firewall).
     programs.kdeconnect.enable = true;
 
-    # Bluetooth-Verwaltung (blueman-manager + Tray-Icon).
+    # Bluetooth-Verwaltung (blueman-manager, ohne Tray-Icon).
     services.blueman.enable = true;
 
     environment.systemPackages = with pkgs; [
@@ -355,8 +355,14 @@ in
         indicator = true;
       };
 
-      # Bluetooth-Tray-Icon.
-      services.blueman-applet.enable = true;
+      # Icon-Theme wie unter Plasma (Breeze). Ohne Theme fehlen z. B. die
+      # Netzwerk-Symbole von nm-applet im Tray (nur Adwaita vorhanden).
+      stylix.icons = {
+        enable = true;
+        package = pkgs.kdePackages.breeze-icons;
+        dark = "breeze-dark";
+        light = "breeze";
+      };
 
       home.packages = with pkgs; [
         grim

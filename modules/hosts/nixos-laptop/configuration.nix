@@ -23,6 +23,7 @@
       apps
       nix-ld
       android-dev
+      rtl-sdr
       syncthing
       virtualisation
       gaming

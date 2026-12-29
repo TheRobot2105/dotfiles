@@ -39,13 +39,13 @@
           discord
           sonarr
           radarr
-          devenv
           parsec-bin
           claude-code
           intellij-idea
           xdg-utils
         ]
         ++ (with pkgs.stablepkgs; [
+          devenv # 2026-12-28: Nix 2.35 in unstable baut nicht gegen das neue libgit2 (GIT_STATUS_OPT_*), zurück nach unstable sobald gefixt
           #jabref
           #openscad-unstable
         ])

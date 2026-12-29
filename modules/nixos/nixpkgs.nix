@@ -11,7 +11,7 @@
         inputs.nix4vscode.overlays.default
         (final: _prev: {
           stablepkgs = import inputs.nixpkgs-stable {
-            stdenv.hostPlatform.system = final.stdenv.hostPlatform.system;
+            localSystem.system = final.stdenv.hostPlatform.system;
             config.allowUnfree = true;
           };
         })

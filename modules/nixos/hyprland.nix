@@ -40,6 +40,10 @@ in
     environment.systemPackages = with pkgs; [
       kdePackages.dolphin
       kdePackages.kio-extras # Netzwerk-/Archiv-Protokolle in Dolphin
+      kdePackages.ark # Archive (zip, 7z, tar, rar, …), auch im Dolphin-Kontextmenü
+      p7zip # 7z-Backend für Ark
+      zip
+      unzip
       kdePackages.kdegraphics-thumbnailers
       kdePackages.qtsvg # Icons in Dolphin
       kdePackages.partitionmanager
@@ -50,8 +54,25 @@ in
   };
 
   flake.modules.homeManager.hyprland =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
+      # Theming-Variablen aus home.sessionVariables (von Stylix gesetzt). Die
+      # landen sonst nur in Shells; Hyprland startet über greetd ohne Shell,
+      # daher würden per Keybind gestartete Qt-Apps (z. B. Dolphin) hell.
+      sessionEnv = lib.filterAttrs (
+        name: _: lib.hasPrefix "QT_" name || lib.hasPrefix "XCURSOR_" name || name == "GTK2_RC_FILES"
+      ) config.home.sessionVariables;
+      luaSessionEnv = lib.concatStrings (
+        lib.mapAttrsToList (
+          name: value: "hl.env(${builtins.toJSON name}, ${builtins.toJSON (toString value)})\n"
+        ) sessionEnv
+      );
+
       # Power-Menü über fuzzel im dmenu-Modus.
       powermenu = pkgs.writeShellScript "powermenu" ''
         choice=$(printf '%s\n' \
@@ -114,6 +135,10 @@ in
         };
 
         extraConfig = ''
+          ----------------------
+          ---- UMGEBUNG/QT  ----
+          ----------------------
+          ${luaSessionEnv}
           ------------------
           ---- MONITORE ----
           ------------------
